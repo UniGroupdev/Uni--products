@@ -352,7 +352,7 @@
                 flex: 1; 
                 padding: 10px 20px 10px 20px; 
                 padding-top: 5px; 
-                padding-bottom: 50px; /* **تم التعديل:** زيادة بادينج سفلي لدفع المحتوى بعيداً عن المؤشرات */
+                padding-bottom: 50px; 
                 margin-top: 0;
                 justify-content: flex-start;
                 border-radius: 0 0 30px 30px;
@@ -371,7 +371,6 @@
                 margin-top: 5px;
                 margin-bottom: 5px; 
                 order: 2;
-                /* تم توحيد اللون هنا أيضاً */
                 -webkit-text-fill-color: var(--text-light) !important;
             }
 
@@ -383,14 +382,12 @@
             }
             .product-icon-fallback { 
                 font-size: 5rem; 
-                /* تم توحيد اللون هنا أيضاً */
                 -webkit-text-fill-color: var(--text-light) !important;
             }
             .brand-tag {
                 order: 4;
                 font-size: 1.2rem; 
                 margin-top: 5px;
-                /* تم توحيد اللون هنا أيضاً */
                 color: var(--text-light) !important;
             }
 
@@ -417,7 +414,6 @@
             }
             .specs-grid .spec-value {
                 font-size: 1rem; 
-                /* تم توحيد اللون هنا أيضاً */
                 color: var(--text-light) !important; 
             }
             .nav-btn {
@@ -626,6 +622,7 @@
                 icon: "icon-watch",
                 image: "images/XW3E.png", 
                 specs: [
+                    { label: "المعالج/الشريحة", value: "Realtek Chipset" },
                     { label: "الشاشة", value: "1.43 بوصة AMOLED (466×466)" }, 
                     { label: "الاتصال", value: "Bluetooth 5.2 / 5.3 Calling" }, 
                     { label: "البطارية", value: "300 mAh (5-7 أيام استخدام)" }, 
@@ -643,6 +640,7 @@
                 icon: "icon-watch",
                 image: "images/infinix_watch_n4_pro.png",
                 specs: [
+                    { label: "المعالج/الشريحة", value: "Realtek Chipset" },
                     { label: "الشاشة", value: "1.43 بوصة AMOLED" },
                     { label: "الدقة", value: "466x466 بكسل عالية" },
                     { label: "البطارية", value: "تدوم حتى 12 يوم" },
@@ -660,6 +658,7 @@
                 icon: "icon-watch",
                 image: "images/XW4-N4.png", 
                 specs: [
+                    { label: "المعالج/الشريحة", value: "Realtek Chipset" },
                     { label: "الشاشة", value: "1.39 بوصة HD (360×360)" }, 
                     { label: "البطارية", value: "300 mAh (تدوم حتى 12 يومًا)" }, 
                     { label: "الاتصال", value: "Bluetooth Calling" }, 
@@ -673,10 +672,11 @@
                 name: "Infinix SmartWatch XW3GT (Gold Edition)", 
                 category: "Smart Watch | ساعة ذكية",
                 brand: "Infinix",
-                theme: "var(--accent-doogee-vip)", // **تم الاحتفاظ باللون الذهبي حسب الطلب ليبقى مميزاً**
+                theme: "var(--accent-doogee-vip)", 
                 icon: "icon-watch",
                 image: "images/XW3GT.png", 
                 specs: [
+                    { label: "المعالج/الشريحة", value: "Realtek Chipset" },
                     { label: "الشاشة", value: "1.53 بوصة IPS (360×360)" }, 
                     { label: "البطارية", value: "500 mAh (تدوم حتى 10 أيام استخدام ثقيل)" }, 
                     { label: "التصميم", value: "ذهبي فاخر (Zinc Alloy) مع زر تاج دوار" },
@@ -694,6 +694,7 @@
                 icon: "icon-watch",
                 image: "images/infinix_watch_h4.png",
                 specs: [
+                    { label: "المعالج/الشريحة", value: "Realtek Chipset" },
                     { label: "الشاشة", value: "2.04 بوصة HD ضخمة" },
                     { label: "البطارية", value: "300mAh (7 أيام)" },
                     { label: "الاتصال", value: "BT Calling 5.3" },
@@ -738,23 +739,7 @@
                 ],
                 extra: ["لون أخضر مطفي عصري", "دعم تطبيق Welife (Game Mode)"]
             },
-            {
-                name: "Infinix XE30S Black", 
-                category: "Audio | سماعات (للألعاب)",
-                brand: "Infinix",
-                theme: "var(--accent-infinix)", // تم توحيد اللون
-                icon: "icon-buds",
-                image: "images/Infinix_XE30S.png",
-                specs: [
-                    { label: "التصميم", value: "GT Buds 3 (تصميم Mecha)" },
-                    { label: "وضع الألعاب", value: "Low Latency (45ms)" },
-                    { label: "البطارية", value: "حتى 28 ساعة إجمالي (6 ساعات للسماعة)" },
-                    { label: "المحرك", value: "13mm Drivers (Bass قوي)" },
-                    { label: "الميزات", value: "إضاءة LED تفاعلية (RGB)" },
-                    { label: "عزل المكالمات", value: "AI ENC (4 ميكروفونات)" }
-                ],
-                extra: ["أداء ممتاز للألعاب", "دعم تطبيق Welife"]
-            },
+            /* تم حذف Infinix XE30S Black */
             {
                 name: "Infinix TWS XE37", 
                 category: "Audio | سماعات (شاشة وتحكم)",
@@ -832,15 +817,18 @@
                 } else {
                     visualContent = `<div class="product-icon-fallback ${product.icon}" style="background: ${product.theme}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></div>`;
                 }
+                
+                // **تم حذف عنصر السعر (Price Bubble) من هنا**
 
                 slide.innerHTML = `
                     <div class="bg-overlay" style="background-image: ${product.theme};"></div>
                     <div class="product-card">
                         <div class="visual-section">
                             <div class="visual-circle" style="background: ${product.theme};"></div>
-                            <!-- **تم نقل العنوان والفئة هنا** -->
+                            <!-- **العنوان والفئة** -->
                             <span class="category-badge">${product.category}</span>
                             <h1 class="product-title" style="background: ${product.theme}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${product.name}</h1>
+                            
                             <div class="image-container">
                                 ${visualContent}
                             </div>
